@@ -54,6 +54,11 @@ jobs:
     if: false
     runs-on: ubuntu-latest
     steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+
       - run: true
 # -------- REPLACE THE ABOVE WITH THE PIPELINE BELOW TO ENABLE --------
 #
