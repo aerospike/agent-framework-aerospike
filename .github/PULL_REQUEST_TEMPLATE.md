@@ -1,7 +1,6 @@
-<!-- PR titles often follow: type(scope): [JIRA-123] description
-     Examples: feat(api): [ENG-456] add user endpoint
-               fix: [INFRA-789] correct deploy path
-     Some PR types, allowlisted patterns, or the `skip-jira` label are exceptions.
+<!-- PR titles follow: type(scope): description
+     Examples: feat(memory): add a vector store provider
+               fix: handle missing records on read
      See CONTRIBUTING.md for the full title rules. -->
 
 # Description

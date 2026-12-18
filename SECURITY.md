@@ -2,11 +2,9 @@
 
 ## Supported Versions
 
-<!-- Update this section with the versions of your project that are currently supported with security updates -->
-
-| Version | Supported |
-| ------- | --------- |
-| 1.x.x   | Yes       |
+| Version        | Supported |
+| -------------- | --------- |
+| Latest release | Yes       |
 
 ## Reporting a Vulnerability
 
