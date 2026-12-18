@@ -16,8 +16,9 @@
 # GETTING STARTED:
 #   1. Replace the triggers and no-op job below with the commented-out pipeline
 #   2. Replace the dummy build-script with your actual build commands
-#   3. Run setup.sh to replace template values, or edit them manually
-#   4. Edit setup-github-protection.sh to add your CI/CD check name
+#   3. Replace the template values: JFrog project, build name, OIDC provider and audience
+#   4. Add your CI/CD check name to the required status checks of the
+#      protect_main ruleset (Settings > Rules > Rulesets)
 #      to the CHECKS variable, then re-run it to update the ruleset
 #
 # DOCS:

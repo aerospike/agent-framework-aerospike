@@ -25,8 +25,9 @@
 # GETTING STARTED:
 #   1. Replace the triggers and no-op job below with the commented-out pipeline
 #   2. Replace the dummy build-script with your actual build commands
-#   3. Run setup.sh to replace template values, or edit them manually
-#   4. Add the CI/CD check name to your branch protection ruleset
+#   3. Replace the template values: JFrog project, build name, OIDC provider and audience
+#   4. Add your CI/CD check name to the required status checks of the
+#      protect_main ruleset (Settings > Rules > Rulesets)
 #
 # DOCS:
 #   Composable pipeline:  https://github.com/aerospike/shared-workflows/blob/main/.github/workflows/docs/CICD-composable.md
