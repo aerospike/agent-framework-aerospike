@@ -1,0 +1,31 @@
+services:
+  aerospike:
+    image: ${AEROSPIKE_IMAGE:-aerospike/aerospike-server-enterprise:8.2.1.0}
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      nofile:
+        soft: 15000
+        hard: 15000
+    ports:
+      - "127.0.0.1:${AEROSPIKE_TEST_PORT:-3600}:3000"
+      - "127.0.0.1:${AEROSPIKE_FABRIC_PORT:-3601}:3001"
+      - "127.0.0.1:${AEROSPIKE_HEARTBEAT_PORT:-3602}:3002"
+    volumes:
+      - ./tests/aerospike.conf:/opt/aerospike/etc/aerospike.conf:ro,z
+    entrypoint: [/usr/bin/asd]
+    command: [--config-file, /opt/aerospike/etc/aerospike.conf, --foreground]
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          if command -v asinfo >/dev/null 2>&1; then
+            [ "$(asinfo -h 127.0.0.1 -p 3000 -v status)" = ok ];
+          else
+            bash -c 'exec 3<>/dev/tcp/127.0.0.1/3000';
+          fi
+      interval: 2s
+      timeout: 2s
+      start_period: 5s
+      retries: 15
